@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeastTrail: Street Food</title>
+<meta name="description" content="FeastTrail: Street Food — PeaceArcade. Gizlilik politikası, veri silme ve destek. Privacy policy, data deletion and support.">
+<meta name="theme-color" content="#4E1013">
+<meta property="og:title" content="FeastTrail: Street Food">
+<meta property="og:description" content="İstanbul ve Bursa'nın sokak lezzetlerini pişir. Cook the street food of İstanbul and Bursa.">
+<meta property="og:image" content="https://peacearcadegames.com/feasttrail/assets/icon-512.png">
+<meta property="og:url" content="https://peacearcadegames.com/feasttrail/">
+<link rel="canonical" href="https://peacearcadegames.com/feasttrail/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #4E1013;
+    --maroon-2: #6E1A1C;
+    --sun: #F28C28;
+    --gold: #FFC94A;
+    --bg: #FFF8EE;
+    --surface: #FFFFFF;
+    --surface-2: #FDEFDC;
+    --text: #2B1A14;
+    --muted: #6B5248;
+    --line: #EAD8C4;
+    --link: #A3331F;
+    --todo-bg: #FFE27A;
+    --todo-text: #4A2A00;
+    --shadow: 0 1px 2px rgba(78,16,19,.06), 0 8px 24px rgba(78,16,19,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #160C0A;
+      --surface: #241411;
+      --surface-2: #2F1A16;
+      --text: #F6E9DC;
+      --muted: #C2A898;
+      --line: #43281F;
+      --link: #FFB27A;
+      --todo-bg: #6B5200;
+      --todo-text: #FFF2C2;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #160C0A;
+    --surface: #241411;
+    --surface-2: #2F1A16;
+    --text: #F6E9DC;
+    --muted: #C2A898;
+    --line: #43281F;
+    --link: #FFB27A;
+    --todo-bg: #6B5200;
+    --todo-text: #FFF2C2;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; line-height: 1.2; margin: 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 6px; }
+
+  /* Language switch: both languages live in the page, one is shown. */
+  html[data-lang="tr"] [data-l="en"],
+  html[data-lang="en"] [data-l="tr"] { display: none !important; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  /* Top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--maroon) 94%, transparent);
+    backdrop-filter: blur(8px);
+    color: #FFF3E3;
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+  .nav a { color: #FFE7C9; text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+  .nav a:hover { background: rgba(255,255,255,.1); }
+  .lang { display: inline-flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; margin-left: 6px; }
+  .lang button { all: unset; cursor: pointer; padding: 4px 10px; font-weight: 800; font-size: 13px; color: #FFE7C9; }
+  .lang button[aria-pressed="true"] { background: var(--gold); color: var(--maroon); }
+  @media (max-width: 640px) { .nav a { display: none; } .brand span { font-size: 16px; } }
+
+  /* Hero */
+  .hero {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 115%, rgba(255,201,74,.10) 0 6deg, transparent 6deg 12deg),
+      radial-gradient(120% 90% at 50% 110%, #E8641E 0%, #B5321D 35%, var(--maroon) 75%);
+    color: #FFF3E3;
+    text-align: center;
+    padding: 48px 0 56px;
+  }
+  .hero img.logo { width: min(440px, 88%); height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  .hero p.tag { font-size: 19px; max-width: 560px; margin: 14px auto 22px; color: #FFE9D2; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
+  .chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 15px; border: 0; }
+  .btn.primary { background: var(--gold); color: var(--maroon); box-shadow: 0 3px 0 #C98A12; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn.ghost { background: transparent; color: #FFF3E3; border: 2px solid rgba(255,255,255,.45); }
+  .btn.soon { background: rgba(0,0,0,.25); color: #FFE9D2; cursor: default; }
+
+  /* Sections */
+  section { padding: 44px 0 8px; }
+  .kicker { color: var(--sun); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+  h2 { font-size: 30px; margin: 4px 0 12px; }
+  h3 { font-size: 20px; margin: 24px 0 6px; }
+  .lead { color: var(--muted); font-size: 17px; margin-top: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .grid3 { grid-template-columns: 1fr; } }
+  .feature h3 { margin: 6px 0 4px; font-size: 19px; }
+  .feature p { margin: 0; color: var(--muted); }
+  .emoji { font-size: 28px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+  .steps li::before {
+    content: counter(s); width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800;
+    background: var(--maroon); color: var(--gold); font-family: "Baloo 2", sans-serif;
+  }
+  .path { display: inline-block; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font-weight: 700; }
+  .note { background: var(--surface-2); border-left: 4px solid var(--sun); border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-top: 0; }
+  .two ul { margin: 0; padding-left: 20px; }
+
+  /* Policy */
+  .policy { margin-top: 14px; }
+  .policy h3 { border-top: 1px solid var(--line); padding-top: 18px; }
+  .policy h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 4px; }
+  .policy ul { padding-left: 20px; }
+  .table { width: 100%; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-2); font-weight: 800; }
+  .meta { color: var(--muted); font-size: 14px; }
+
+  /* Placeholders that still need a real value (see README). */
+  .fill.todo { background: var(--todo-bg); color: var(--todo-text); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+
+  footer { margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>FeastTrail</span></a>
+    <nav class="nav" aria-label="Sayfa / Page">
+      <a href="#delete-data"><span data-l="tr">Veri silme</span><span data-l="en">Delete data</span></a>
+      <a href="#privacy"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      <a href="#support"><span data-l="tr">Destek</span><span data-l="en">Support</span></a>
+      <span class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <h1><img class="logo" src="assets/logo.png" alt="FeastTrail: Street Food — by PeaceArcade" width="720" height="301"></h1>
+    <p class="tag" data-l="tr">İstanbul ve Bursa'nın sokak lezzetlerini pişir, sıradaki müşteriyi bekletme!</p>
+    <p class="tag" data-l="en">Cook the street food of İstanbul and Bursa — and keep the queue moving!</p>
+    <div class="chips">
+      <span class="chip" data-l="tr">Hesap gerekmez</span><span class="chip" data-l="en">No account needed</span>
+      <span class="chip" data-l="tr">Veriler cihazında</span><span class="chip" data-l="en">Your data stays on your device</span>
+      <span class="chip" data-l="tr">Reklam yok</span><span class="chip" data-l="en">No ads</span>
+    </div>
+    <div class="cta">
+      <!-- Replace with the Play Store link once the listing is live:
+           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.peacearcade.feasttrail">Google Play</a> -->
+      <span class="btn soon"><span data-l="tr">Yakında Google Play'de</span><span data-l="en">Coming soon to Google Play</span></span>
+      <a class="btn primary" href="#delete-data"><span data-l="tr">Verilerimi sil</span><span data-l="en">Delete my data</span></a>
+      <a class="btn ghost" href="#privacy"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="grid3">
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🥙</div>
+        <h3 data-l="tr">Döner, simit, İskender</h3><h3 data-l="en">Döner, simit, İskender</h3>
+        <p data-l="tr">Kes, pişir, servis et. Siparişleri sabırları bitmeden yetiştir.</p>
+        <p data-l="en">Slice, cook and serve before your customers run out of patience.</p>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🗺️</div>
+        <h3 data-l="tr">2 şehir, 80 bölüm</h3><h3 data-l="en">2 cities, 80 levels</h3>
+        <p data-l="tr">İstanbul ve Bursa'da yeni tarifler, sınav günleri ve görevler.</p>
+        <p data-l="en">New recipes, exam days and missions across İstanbul and Bursa.</p>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🏪</div>
+        <h3 data-l="tr">Restoranını büyüt</h3><h3 data-l="en">Grow your restaurant</h3>
+        <p data-l="tr">Kazandığın parayla tezgâhını ve ekipmanını yükselt.</p>
+        <p data-l="en">Spend your earnings on upgrades for your counter and equipment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELETE DATA (Google Play account/data deletion page) ============ -->
+<section id="delete-data">
+  <div class="wrap">
+    <div class="kicker" data-l="tr">Veri silme</div><div class="kicker" data-l="en">Data deletion</div>
+    <h2 data-l="tr">FeastTrail: Street Food — verilerini sil</h2>
+    <h2 data-l="en">FeastTrail: Street Food — delete your data</h2>
+    <p class="lead" data-l="tr">Geliştirici: <strong>PeaceArcade</strong>. Bu sayfa, oyundaki verilerini nasıl silebileceğini anlatır.</p>
+    <p class="lead" data-l="en">Developer: <strong>PeaceArcade</strong>. This page explains how to delete your data from the game.</p>
+
+    <div class="card">
+      <div data-l="tr">
+        <p style="margin-top:0"><strong>Oyunda hesap yoktur.</strong> Tüm oyun verilerin yalnız telefonunda saklanır; sunucularımızda senden hiçbir veri bulunmaz. Bu yüzden silme işlemi doğrudan oyunun içinden ve anında yapılır.</p>
+        <h3>Oyun içinden silme (önerilen)</h3>
+        <ol class="steps">
+          <li><div>FeastTrail'i aç ve ana ekrandan <span class="path">Ayarlar</span>'a dokun.</div></li>
+          <li><div><span class="path">Gizlilik ve Veriler</span> bölümünü aç.</div></li>
+          <li><div><span class="path">Tüm verilerimi sil</span>'e dokun ve onayla. Oyun ilk açılış ekranına döner.</div></li>
+        </ol>
+        <p>Silmeden önce verilerinin bir kopyasını istersen aynı ekrandaki <span class="path">Verilerimi kopyala</span> düğmesini kullanabilirsin.</p>
+        <h3>Diğer yollar</h3>
+        <ul>
+          <li><strong>Uygulamayı kaldırmak</strong> da cihazdaki tüm oyun verilerini siler.</li>
+          <li><strong>Android cihaz yedeği:</strong> Google hesabının cihaz yedeği açıksa kayıt dosyan orada da bulunabilir. Bu yedeğe biz erişemeyiz; Google Drive › <em>Yedekler</em> bölümünden silebilirsin.</li>
+          <li><strong>Oyuna erişemiyorsan</strong> bize e-posta gönder; ne yapman gerektiğini anlatalım ve talebini kayda alalım:
+            <a class="fill" href="mailto:information@peacearcadegames.com?subject=FeastTrail%20-%20Veri%20silme">information@peacearcadegames.com</a> (konu: “FeastTrail – Veri silme”).</li>
+        </ul>
+      </div>
+      <div data-l="en">
+        <p style="margin-top:0"><strong>The game has no accounts.</strong> All your game data is stored only on your phone; we hold no data about you on our servers. That is why deletion happens right inside the game, instantly.</p>
+        <h3>Delete in the game (recommended)</h3>
+        <ol class="steps">
+          <li><div>Open FeastTrail and tap <span class="path">Settings</span> on the home screen.</div></li>
+          <li><div>Open <span class="path">Privacy &amp; Data</span>.</div></li>
+          <li><div>Tap <span class="path">Delete all my data</span> and confirm. The game returns to its first-launch screen.</div></li>
+        </ol>
+        <p>If you want a copy of your data first, use <span class="path">Copy my data</span> on the same screen.</p>
+        <h3>Other ways</h3>
+        <ul>
+          <li><strong>Uninstalling the app</strong> also deletes all game data on the device.</li>
+          <li><strong>Android device backup:</strong> if backup is on in your Google account, your save file may also be in that backup. We cannot access it; you can delete it in Google Drive › <em>Backups</em>.</li>
+          <li><strong>Can't open the game?</strong> Email us and we will help and log your request:
+            <a class="fill" href="mailto:information@peacearcadegames.com?subject=FeastTrail%20-%20Data%20deletion">information@peacearcadegames.com</a> (subject: “FeastTrail – Data deletion”).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3 data-l="tr">Silinen veriler</h3><h3 data-l="en">What is deleted</h3>
+        <ul data-l="tr">
+          <li>Oyun ilerlemesi (bölüm yıldızları, en iyi skorlar)</li>
+          <li>Oyun içi para, yükseltmeler, güçlendiriciler, görevler</li>
+          <li>İstatistikler ve ayarlar (dil, ses)</li>
+          <li>Yarım kalan bölüm kaydı</li>
+          <li>Yaş grubu ve aydınlatma metnini gördüğün tarih</li>
+        </ul>
+        <ul data-l="en">
+          <li>Game progress (level stars, best scores)</li>
+          <li>Coins, upgrades, boosters, missions</li>
+          <li>Statistics and settings (language, sound)</li>
+          <li>The saved state of an unfinished level</li>
+          <li>Your age group and when you saw the privacy notice</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-l="tr">Saklanan veriler ve süre</h3><h3 data-l="en">What is kept, and how long it takes</h3>
+        <ul data-l="tr">
+          <li>Oyun içinden silme <strong>anında</strong> gerçekleşir; cihazda hiçbir oyun verisi kalmaz.</li>
+          <li>Sunucularımızda oyun verisi tutmadığımız için silinecek başka kayıt yoktur.</li>
+          <li>E-postayla başvurursan talebini en geç <strong>30 gün</strong> içinde yanıtlarız. Yazışmayı, talebin kapandıktan sonra yalnız yasal yükümlülüklerimiz için gereken süre kadar saklarız.</li>
+        </ul>
+        <ul data-l="en">
+          <li>Deleting in the game takes effect <strong>immediately</strong>; no game data is left on the device.</li>
+          <li>We keep no game data on our servers, so there is nothing else to delete.</li>
+          <li>If you email us, we answer within <strong>30 days</strong>. We keep that correspondence only as long as our legal obligations require after the request is closed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note" data-l="tr">İleride isteğe bağlı bulut yedekleme eklenirse, aynı <span class="path">Tüm verilerimi sil</span> düğmesi sunucudaki anonim hesabını ve ilerlemeni de silecek; bu sayfa ve gizlilik politikası o sürümden önce güncellenecek.</p>
+    <p class="note" data-l="en">If optional cloud backup is added in the future, the same <span class="path">Delete all my data</span> button will also delete your anonymous account and progress on our servers; this page and the privacy policy will be updated before that version ships.</p>
+  </div>
+</section>
+
+<!-- ============ PRIVACY POLICY ============ -->
+<section id="privacy">
+  <div class="wrap">
+    <div class="kicker" data-l="tr">Gizlilik</div><div class="kicker" data-l="en">Privacy</div>
+    <h2 data-l="tr">Gizlilik Politikası ve KVKK Aydınlatma Metni</h2>
+    <h2 data-l="en">Privacy Policy</h2>
+    <p class="meta" data-l="tr">Yürürlük: <span class="fill">3.11.2026</span> · Sürüm 1 (veriler yalnız cihazda)</p>
+    <p class="meta" data-l="en">Effective: <span class="fill">3 November 2026</span> · Version 1 (data on the device only)</p>
+
+    <!-- TR -->
+    <div class="card policy" data-l="tr">
+      <h3>1. Biz kimiz? (Veri sorumlusu)</h3>
+      <p>FeastTrail: Street Food (“Oyun”), <span class="fill">Barış Bozbaş</span> (“PeaceArcade”, “biz”) tarafından geliştirilir ve yayımlanır.</p>
+      <ul>
+        <li>Adres: <span class="fill">Cumhuriyet Mah. Gazi Cad. Azerkent Sitesi, 16140 Nilüfer/Bursa</span></li>
+        <li>Gizlilik iletişimi: <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a></li>
+      </ul>
+      <p>Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m.10 uyarınca aydınlatma metni, AB Genel Veri Koruma Tüzüğü (“GDPR”) m.13 uyarınca bilgilendirme olarak hazırlanmıştır.</p>
+
+      <h3>2. Kısaca</h3>
+      <ul>
+        <li>Oyunu oynamak için hesap açman, adını, e-postanı veya telefonunu vermen gerekmez.</li>
+        <li>Oyun verilerin yalnız cihazında saklanır; bize gönderilmez.</li>
+        <li>Konum, rehber, fotoğraf, mikrofon, cihaz seri numarası, Android ID veya reklam kimliği istemeyiz.</li>
+        <li>Oyunda reklam, analitik ve hesap yoktur. Oyunu oynamak hiçbir rızaya bağlı değildir.</li>
+        <li>Verilerini oyunda <strong>Ayarlar › Gizlilik ve Veriler</strong> bölümünden kopyalayabilir ve silebilirsin.</li>
+      </ul>
+
+      <h3>3. Hangi verileri işliyoruz?</h3>
+      <p>Cihazında, uygulamaya ayrılmış alanda şunlar tutulur:</p>
+      <ul>
+        <li>oyun ilerlemesi (bölüm yıldızları, en iyi skorlar), oyun içi para, yükseltmeler, güçlendiriciler, görevler,</li>
+        <li>istatistikler ve ayarlar (dil, ses),</li>
+        <li>yarım kalan bölümün durumu,</li>
+        <li>aydınlatma metnini gördüğün zaman,</li>
+        <li>yaş grubu (13 altı / 13–15 / 16–17 / 18+).</li>
+      </ul>
+      <p>İlk açılışta doğduğun yılların aralığını ve yaşını seçersin. Yalnız buna karşılık gelen yaş grubu saklanır; yaşın, doğum yılın veya doğum tarihin <strong>saklanmaz</strong>.</p>
+      <p><strong>Google Play yaş aralığı:</strong> Google Play'de yaş paylaşımı açıksa (ABD'nin bazı eyaletlerinde yasa gereği), Play yaş aralığını (ör. 13–15) cihazında doğrudan oyuna iletir. Oyun bunu yalnız yaş grubunu belirlemek için kullanır; seçtiğin grupla Play'in bildirdiği gruptan küçük olan geçerlidir. Bu bilgi bize gelmez ve yine yalnız yaş grubu saklanır.</p>
+      <p>Bu veriler bize gönderilmez. Android cihaz yedeklemesi açıksa kayıt dosyan, Google tarafından <strong>kendi Google hesabındaki</strong> cihaz yedeğine dahil edilebilir; bu yedeği Google hesabından yönetebilirsin, biz erişemeyiz.</p>
+      <p><strong>Toplamadıklarımız:</strong> ad-soyad, e-posta, telefon, konum, rehber, fotoğraf, IMEI veya seri numarası, MAC adresi, Android ID, reklam kimliği, cihaz parmak izi, dokunuş kayıtları.</p>
+
+      <h3>4. Amaçlar ve hukuki sebepler</h3>
+      <div class="table"><table>
+        <thead><tr><th>Amaç</th><th>Veriler</th><th>KVKK</th><th>GDPR</th></tr></thead>
+        <tbody>
+          <tr><td>Oyunu sunmak, ilerlemeyi ve ayarları saklamak</td><td>Bölüm 3</td><td>m.5/2-c sözleşmenin ifası</td><td>m.6/1-b</td></tr>
+          <tr><td>Yaşa uygun deneyim, çocukların korunması ve uygulama mağazası yaş yasalarına uyum</td><td>Yaş grubu, Google Play yaş aralığı</td><td>m.5/2-ç hukuki yükümlülük; m.5/2-f meşru menfaat</td><td>m.6/1-c, m.6/1-f</td></tr>
+          <tr><td>Bize yazdığında talebini yanıtlamak</td><td>E-posta yazışması</td><td>m.5/2-ç</td><td>m.6/1-c</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cihazdaki veriler oyun sırasında otomatik yollarla oluşur. Hakkında otomatik karar verilmez.</p>
+
+      <h3>5. Aktarım</h3>
+      <p>Oyun verilerin üçüncü kişilere aktarılmaz, satılmaz ve pazarlama için paylaşılmaz. Oyunu indirdiğin mağaza (Google Play) indirme ve ödeme işlemlerini kendi gizlilik politikasına göre yürütür; bu işlemlerde veri sorumlusu Google'dır. Bize e-posta gönderirsen, yazışma kullandığımız e-posta hizmet sağlayıcısında saklanır.</p>
+
+      <h3>6. Ne kadar saklıyoruz?</h3>
+      <ul>
+        <li>Cihazdaki veriler: uygulamayı kaldırana veya “Tüm verilerimi sil”i kullanana kadar.</li>
+        <li>Talep yazışmaları: talep kapandıktan sonra yalnız yasal yükümlülüklerimiz için gereken süre kadar; süre dolunca silinir veya anonim hale getirilir.</li>
+      </ul>
+
+      <h3>7. Çocuklar</h3>
+      <ul>
+        <li>Oyun 13 yaş altındaki çocukları hedeflemez. İlk açılışta her oyuncuya, cevabı yönlendirmeyen tarafsız bir ekranla yaş grubu sorulur.</li>
+        <li>Oyunda hesap, sohbet, reklam ve analitik olmadığı için hiçbir yaş grubundan veri toplanmaz.</li>
+        <li>Ebeveynler çocuklarının verilerini oyunun Gizlilik ve Veriler ekranından silebilir veya bize <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a> adresinden yazabilir.</li>
+      </ul>
+
+      <h3>8. Hakların</h3>
+      <p><strong>KVKK m.11</strong> uyarınca; verilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlışsa düzeltilmesini, KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhine çıkan sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararının giderilmesini talep etme haklarına sahipsin.</p>
+      <p><strong>AB/AEA ve Birleşik Krallık'taki oyuncular</strong> ayrıca erişim, düzeltme, silme, kısıtlama, veri taşınabilirliği ve itiraz haklarına ve bulundukları ülkenin denetim otoritesine şikâyet hakkına sahiptir.</p>
+      <p><strong>Nasıl kullanırsın?</strong> Oyun içinden: Ayarlar › Gizlilik ve Veriler › <em>Verilerimi kopyala</em> veya <em>Tüm verilerimi sil</em>. Yazılı olarak: <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a> veya <span class="fill">Cumhuriyet Mah. Gazi Cad. Azerkent Sitesi, 16140 Nilüfer/Bursa</span>. Başvurular ücretsizdir ve en geç 30 gün içinde sonuçlandırılır. Başvurun reddedilir, cevabı yetersiz bulursan veya süresinde cevap verilmezse cevabı öğrendiğin tarihten itibaren 30 gün, her hâlde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.</p>
+
+      <h3>9. Güvenlik</h3>
+      <p>Oyun verileri, Android'in yalnız bu uygulamaya ayırdığı korumalı alanda saklanır; başka uygulamalar erişemez. Oyunda bize ait bir sunucuya veri gönderen bir bileşen yoktur.</p>
+
+      <h3>10. Değişiklikler</h3>
+      <p>Veri akışı değişirse (örneğin isteğe bağlı bulut yedekleme, bildirim veya reklam eklenirse) bu metni o sürüm yayımlanmadan önce güncelleriz ve yeni metni oyunda, devam etmeden önce gösteririz.</p>
+      <p class="meta">Sürüm geçmişi: 1 — yalnız cihaz, <span class="fill">3.11.2026</span>.</p>
+    </div>
+
+    <!-- EN -->
+    <div class="card policy" data-l="en">
+      <h3>1. Who we are (controller)</h3>
+      <p>FeastTrail: Street Food (the “Game”) is developed and published by <span class="fill">Barış Bozbaş</span> (“PeaceArcade”, “we”).</p>
+      <ul>
+        <li>Address: <span class="fill">Cumhuriyet Mah. Gazi Cad. Azerkent Sitesi, 16140 Nilüfer/Bursa</span></li>
+        <li>Privacy contact: <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a></li>
+      </ul>
+      <p>This policy provides the information required by Art. 13 of the EU General Data Protection Regulation (GDPR), the UK GDPR, and Art. 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK).</p>
+
+      <h3>2. In short</h3>
+      <ul>
+        <li>You do not need an account, a name, an email or a phone number to play.</li>
+        <li>Your game data is stored only on your device and is not sent to us.</li>
+        <li>We never ask for your location, contacts, photos, microphone, device serial number, Android ID or advertising ID.</li>
+        <li>The Game has no ads, no analytics and no accounts. Playing never depends on consent.</li>
+        <li>You can copy and delete your data in the game under <strong>Settings › Privacy &amp; Data</strong>.</li>
+      </ul>
+
+      <h3>3. What data we process</h3>
+      <p>The following is kept on your device, in storage reserved for the app:</p>
+      <ul>
+        <li>game progress (level stars, best scores), coins, upgrades, boosters, missions,</li>
+        <li>statistics and settings (language, sound),</li>
+        <li>the state of an unfinished level,</li>
+        <li>when you saw the privacy notice,</li>
+        <li>your age group (under 13 / 13–15 / 16–17 / 18+).</li>
+      </ul>
+      <p>On first launch you pick the years you were born in and your age. Only the matching age group is stored; never your age, year or date of birth.</p>
+      <p><strong>Google Play age range:</strong> if age sharing is on in Google Play (required by law in some US states), Play passes your age range (e.g. 13–15) to the game directly on your device. The game only uses it to set your age group; the younger of the group you chose and the one Play reports applies. It never reaches us, and again only the age group is stored.</p>
+      <p>None of this is sent to us. If Android device backup is on, Google may include the save file in the device backup in <strong>your own</strong> Google account. You manage that backup in your Google account; we have no access to it.</p>
+      <p><strong>What we do not collect:</strong> name, email, phone number, location, contacts, photos, IMEI or serial number, MAC address, Android ID, advertising ID, device fingerprint, touch logs.</p>
+
+      <h3>4. Purposes and legal bases</h3>
+      <div class="table"><table>
+        <thead><tr><th>Purpose</th><th>Data</th><th>GDPR</th><th>KVKK</th></tr></thead>
+        <tbody>
+          <tr><td>Providing the Game, keeping your progress and settings</td><td>Section 3</td><td>Art. 6(1)(b) contract</td><td>Art. 5/2-c</td></tr>
+          <tr><td>Age-appropriate experience, protecting children, complying with app store age laws</td><td>Age group, Google Play age range</td><td>Art. 6(1)(c) and (f)</td><td>Art. 5/2-ç and f</td></tr>
+          <tr><td>Answering you when you write to us</td><td>Email correspondence</td><td>Art. 6(1)(c)</td><td>Art. 5/2-ç</td></tr>
+        </tbody>
+      </table></div>
+      <p>Data on the device is created automatically while you play. No automated decisions are made about you.</p>
+
+      <h3>5. Recipients</h3>
+      <p>Your game data is not transferred to third parties, not sold and not shared for marketing. The store you downloaded the Game from (Google Play) handles downloads and payments under its own privacy policy, as an independent controller. If you email us, the correspondence is stored by our email provider.</p>
+
+      <h3>6. Retention</h3>
+      <ul>
+        <li>Data on your device: until you uninstall or use “Delete all my data”.</li>
+        <li>Request correspondence: after the request is closed, only as long as our legal obligations require; then deleted or anonymised.</li>
+      </ul>
+
+      <h3>7. Children</h3>
+      <ul>
+        <li>The Game is not directed at children under 13. A neutral age screen asks every player for their age group on first launch.</li>
+        <li>As the Game has no accounts, chat, ads or analytics, no data is collected from any age group.</li>
+        <li>Parents can delete their child's data on the Privacy &amp; Data screen or contact us at <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a>.</li>
+      </ul>
+
+      <h3>8. Your rights</h3>
+      <p>Under the GDPR and UK GDPR you have the rights of access, rectification, erasure, restriction, data portability and objection, and you can lodge a complaint with your local supervisory authority. Players in Türkiye also have the rights in KVKK Art. 11 and may complain to the Personal Data Protection Authority.</p>
+      <p><strong>How:</strong> in the game, Settings › Privacy &amp; Data › <em>Copy my data</em> / <em>Delete all my data</em>; in writing, <a class="fill" href="mailto:information@peacearcadegames.com">information@peacearcadegames.com</a>. Requests are free and answered within one month (GDPR) or 30 days (KVKK).</p>
+
+      <h3>9. Security</h3>
+      <p>Game data is stored in the area Android reserves for this app only; other apps cannot read it. The Game contains no component that sends data to a server of ours.</p>
+
+      <h3>10. Changes</h3>
+      <p>If the data flow changes (for example optional cloud backup, notifications or ads), we update this policy before that version is released and show the new notice in the game before you continue playing.</p>
+      <p class="meta">Version history: 1 — device only, <span class="fill">3 November 2026</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section id="support">
+  <div class="wrap">
+    <div class="kicker" data-l="tr">Destek</div><div class="kicker" data-l="en">Support</div>
+    <h2 data-l="tr">Bize ulaş</h2><h2 data-l="en">Contact us</h2>
+    <div class="card">
+      <p style="margin-top:0" data-l="tr">Hata bildirimi, öneri veya gizlilik sorusu için yaz. Telefon modelini ve oyunun sürümünü (Ayarlar ekranının altında) eklersen daha hızlı yardımcı olabiliriz.</p>
+      <p style="margin-top:0" data-l="en">Write to us with bug reports, ideas or privacy questions. Adding your phone model and the game version (bottom of the Settings screen) helps us answer faster.</p>
+      <p style="margin-bottom:0"><a class="btn primary fill" href="mailto:information@peacearcadegames.com?subject=FeastTrail">✉️ information@peacearcadegames.com</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="../">PeaceArcade Games</a> · FeastTrail: Street Food</span>
+    <nav>
+      <a href="#privacy"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a>
+      <a href="#delete-data"><span data-l="tr">Veri silme</span><span data-l="en">Delete data</span></a>
+      <a href="#support"><span data-l="tr">Destek</span><span data-l="en">Support</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+    });
+  }
+  // ?lang=en (store links can point straight at one language) > saved choice > browser language.
+  var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  var saved = store('ft-lang');
+  var nav = (navigator.language || 'tr').toLowerCase();
+  setLang(q === 'tr' || q === 'en' ? q : (saved === 'tr' || saved === 'en' ? saved : (nav.indexOf('tr') === 0 ? 'tr' : 'en')));
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { var l = b.getAttribute('data-set-lang'); setLang(l); store('ft-lang', l); });
+  });
+  // Highlight placeholders that were not replaced yet (see README: e.g. Cumhuriyet Mah. Gazi Cad. Azerkent Sitesi, 16140 Nilüfer/Bursa).
+  document.querySelectorAll('.fill').forEach(function (el) {
+    if (/\{\{[A-Z]+\}\}/.test(el.textContent)) el.classList.add('todo');
+  });
+})();
+</script>
+</body>
+</html>
